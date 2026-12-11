@@ -1,0 +1,150 @@
+@use 'tokens' as *;
+
+// Article and project content (sanitized HTML from the back-office).
+.dv-public .dv-prose {
+  max-width: var(--measure);
+  color: var(--color-ink-2);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+
+  > * + * {
+    margin-top: var(--space-5);
+  }
+
+  h2 {
+    margin-top: var(--space-8);
+    font-size: var(--title-md);
+    line-height: 1.1;
+  }
+
+  h3 {
+    margin-top: var(--space-7);
+    font-size: var(--title-sm);
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+  }
+
+  h4 {
+    margin-top: var(--space-6);
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.25em;
+  }
+
+  li + li {
+    margin-top: var(--space-2);
+  }
+
+  li::marker {
+    color: var(--color-muted);
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding-left: var(--space-5);
+    border-left: 2px solid var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  hr {
+    border: 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
+    margin-block: var(--space-8);
+  }
+
+  img {
+    border-radius: var(--radius-card);
+  }
+
+  figure {
+    margin: var(--space-7) 0;
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-md);
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    text-align: left;
+  }
+
+  th {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  code {
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-control);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    font-family: var(--font-code);
+    font-size: 0.88em;
+  }
+
+  pre {
+    position: relative;
+    overflow-x: auto;
+    padding: var(--space-5);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+
+    code {
+      padding: 0;
+      background: none;
+      color: var(--color-ink-2);
+      font-size: inherit;
+    }
+  }
+
+  /* Solarized-style syntax colours (only palette tokens, all at least 4.5:1 on the code background) */
+  .token.comment,
+  .hljs-comment {
+    color: var(--color-muted);
+  }
+
+  .token.keyword,
+  .token.class-name,
+  .hljs-keyword,
+  .hljs-type {
+    color: var(--color-accent);
+  }
+
+  .token.string,
+  .hljs-string {
+    color: var(--color-link);
+  }
+
+  .token.number,
+  .token.function,
+  .hljs-number,
+  .hljs-title {
+    color: var(--color-ink);
+  }
+}

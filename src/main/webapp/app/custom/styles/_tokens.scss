@@ -1,0 +1,100 @@
+// Design tokens of the public site (CTD 1 v1.1, sections D.3 and G). Colours are the Bootswatch `solar` values.
+// This is the only place where a colour or a font family is written literally.
+
+$dv-breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+);
+
+@mixin dv-up($name) {
+  @media (min-width: map-get($dv-breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin dv-down($name) {
+  @media (max-width: map-get($dv-breakpoints, $name) - 0.02px) {
+    @content;
+  }
+}
+
+:root {
+  /* Solar palette */
+  --color-paper: #002b36; /* base03, $body-bg */
+  --color-paper-2: #073642; /* base02, $gray-800 */
+  --color-paper-3: color-mix(in oklab, #073642 75%, #586e75);
+  --color-ink: #fdf6e3; /* base3, $gray-100 */
+  --color-ink-2: #93a1a1; /* base1 */
+  --color-muted: #839496; /* base0, $body-color — never small text on paper-2 */
+  --color-rule: #586e75; /* base01 */
+  --color-accent: #b58900; /* yellow, $primary, the logo */
+  --color-accent-ink: #002b36;
+  --color-link: #2aa198; /* $link-color, on paper only: 4.11:1 on paper-2 */
+  --color-link-on-2: #fdf6e3; /* links set on paper-2 surfaces, underlined in the link colour */
+  --color-focus: #268bd2; /* $info */
+  --color-success: #2aa198;
+  --color-info: #268bd2;
+  --color-warning: #cb4b16; /* icons and rules only */
+  --color-danger: #d33682; /* icons and rules only */
+  --color-success-bg: color-mix(in oklab, #2aa198 14%, #002b36);
+  --color-info-bg: color-mix(in oklab, #268bd2 14%, #002b36);
+  --color-warning-bg: color-mix(in oklab, #cb4b16 14%, #002b36);
+  --color-danger-bg: color-mix(in oklab, #d33682 14%, #002b36);
+  --color-dot: color-mix(in oklab, #fdf6e3 13%, transparent);
+  --color-mark: color-mix(in oklab, #93a1a1 70%, transparent);
+  --color-scrim: color-mix(in oklab, #002b36 70%, transparent);
+
+  /* Type */
+  --font-display: 'Hedvig Letters Serif', ui-serif, Georgia, serif;
+  --font-body: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-code: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --display-weight: 400;
+  --tracking-display: -0.022em;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --title-sm: 1.5625rem;
+  --title-md: clamp(1.75rem, 2.5vw, 2rem);
+  --title-lg: clamp(2.25rem, 4vw, 3rem);
+  --title-xl: clamp(2.5rem, 5vw, 4rem);
+  --title-hero: clamp(4.5rem, 12vw, 11rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-section: clamp(1rem, 6vw, 1rem);
+  --space-section-end: clamp(1.5rem, 3vw, 2.5rem);
+  --container: 72rem;
+  --page-margin: clamp(1.25rem, 4vw, 3rem);
+  --gutter: 1.5rem;
+  --measure: 66ch;
+  --header-height: 4.5rem;
+
+  /* Shape */
+  --rule-hair: 1px;
+  --radius-control: 2px;
+  --radius-card: 3px;
+  --shadow-sheet: none;
+
+  /* Motion */
+  --dur-short: 160ms;
+  --dur-medium: 280ms;
+  --dur-long: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Grain for the proof surfaces (generated, never a picture) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

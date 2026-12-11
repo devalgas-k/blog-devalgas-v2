@@ -1,0 +1,297 @@
+Index: .claude/skills/jhipster-custom-code/SKILL.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.claude/skills/jhipster-custom-code/SKILL.md b/.claude/skills/jhipster-custom-code/SKILL.md
+new file mode 100644
+--- /dev/null	(date 1796975017046)
++++ b/.claude/skills/jhipster-custom-code/SKILL.md	(date 1796975017046)
+@@ -0,0 +1,155 @@
++---
++name: jhipster-custom-code
++description: Personnaliser le code généré par JHipster dans blog-devalgas sans le modifier (Open/Closed) - ajouter logique, requêtes, endpoints, DTO, composants Vue, services TS ou routes dans les dossiers custom. À utiliser pour tout changement de comportement d'un écran ou d'une API générés.
++---
++# Étendre le code généré (exemples)
++
++Convention : `.claude/rules/jhipster-custom-code.md`. Exemples sur l'entité `Article` ; lire d'abord les classes générées de l'entité réelle et adapter les noms.
++
++## Backend
++
++Requêtes : `repository/custom/ArticleExtRepository.java`
++```java
++package com.devalgas.repository.custom;
++
++@Repository
++public interface ArticleExtRepository extends JpaRepository<Article, Long> {
++    Optional<Article> findOneBySlugAndStatus(String slug, ArticleStatus status);
++}
++```
++
++Logique : `service/custom/ArticleServiceExt.java`
++```java
++package com.devalgas.service.custom;
++
++@Service
++@Transactional(readOnly = true)
++public class ArticleServiceExt {
++
++    private static final Logger LOG = LoggerFactory.getLogger(ArticleServiceExt.class);
++
++    private final ArticleExtRepository articleExtRepository;
++    private final ArticleExtMapper articleExtMapper;
++
++    public ArticleServiceExt(ArticleExtRepository articleExtRepository, ArticleExtMapper articleExtMapper) {
++        this.articleExtRepository = articleExtRepository;
++        this.articleExtMapper = articleExtMapper;
++    }
++
++    public Optional<ArticleExtDTO> findPublishedBySlug(String slug) {
++        LOG.debug("Request to get published Article : {}", slug);
++        return articleExtRepository.findOneBySlugAndStatus(slug, ArticleStatus.PUBLISHED).map(articleExtMapper::toDto);
++    }
++}
++```
++
++DTO + mapper : `service/dto/custom/ArticleExtDTO.java`, `service/mapper/custom/ArticleExtMapper.java`
++```java
++public class ArticleExtDTO implements Serializable {
++    private Long id;
++    private String title;
++    private String slug;
++    private String contentHtml;
++    private String categoryName;
++    // getters / setters
++}
++
++@Mapper(componentModel = "spring")
++public interface ArticleExtMapper {
++    @Mapping(target = "categoryName", source = "category.name")
++    ArticleExtDTO toDto(Article article);
++}
++```
++
++Endpoint : `web/rest/custom/ArticleExtResource.java` (URL non mappée par `ArticleResource`)
++```java
++@RestController
++@RequestMapping("/api/articles")
++public class ArticleExtResource {
++
++    private static final Logger LOG = LoggerFactory.getLogger(ArticleExtResource.class);
++    private final ArticleServiceExt articleServiceExt;
++
++    public ArticleExtResource(ArticleServiceExt articleServiceExt) {
++        this.articleServiceExt = articleServiceExt;
++    }
++
++    @GetMapping("/by-slug/{slug}")
++    public ResponseEntity<ArticleExtDTO> getPublishedBySlug(@PathVariable("slug") String slug) {
++        LOG.debug("REST request to get published Article : {}", slug);
++        return ResponseUtil.wrapOrNotFound(articleServiceExt.findPublishedBySlug(slug));
++    }
++}
++```
++Endpoint public : ajouter dans `SecurityConfiguration`, avant `requestMatchers("/api/**").authenticated()` :
++`.requestMatchers(HttpMethod.GET, "/api/articles/by-slug/**").permitAll() // custom-hook`
++
++Test : `src/test/java/com/devalgas/web/rest/custom/ArticleExtResourceIT.java`, sur le modèle de `ArticleResourceIT` (`@IntegrationTest`, `@AutoConfigureMockMvc`, `@WithMockUser`, données créées avec `ArticleResourceIT.createEntity(em)`).
++
++Modifier un CRUD généré (ex. remplir `slug` à la création) : impossible sans couche service. Proposer à l'utilisateur d'ajouter `service Article with serviceClass` au JDL et de régénérer, puis :
++```java
++@Service
++@Primary
++@Transactional
++public class ArticleServiceExt extends ArticleService { /* @Override save(...) puis super.save(...) */ }
++```
++
++## Frontend
++
++Service : `app/custom/entities/article/article-ext.service.ts`
++```ts
++import axios from 'axios';
++
++import ArticleService from '@/entities/article/article.service';
++
++export default class ArticleExtService extends ArticleService {
++  async findBySlug(slug: string): Promise<any> {
++    const res = await axios.get(`api/articles/by-slug/${slug}`);
++    return res.data;
++  }
++}
++```
++
++Composant : `app/custom/entities/article/article-details-ext.component.ts`
++```ts
++import { defineComponent, ref } from 'vue';
++
++import ArticleDetails from '@/entities/article/article-details.component';
++
++export default defineComponent({
++  name: 'ArticleDetailsExt',
++  extends: ArticleDetails,
++  setup(props, ctx) {
++    const base = (ArticleDetails as any).setup(props, ctx); // logique générée réutilisée
++    const showToc = ref(true);
++    return { ...base, showToc };
++  },
++});
++```
++`article-details-ext.vue` : copie du template de `article-details.vue` + blocs custom, terminé par `<script lang="ts" src="./article-details-ext.component.ts"></script>`. Spec `article-details-ext.component.spec.ts` sur le modèle de `article-details.component.spec.ts`.
++
++Routes : `app/custom/router/index.ts`
++```ts
++import type { Router } from 'vue-router';
++
++import { Authority } from '@/shared/jhipster/constants';
++
++const ArticleDetailsExt = () => import('@/custom/entities/article/article-details-ext.vue');
++
++export function registerCustomRoutes(router: Router) {
++  // même nom que la route générée => la remplace
++  router.addRoute({ path: '/article/:articleId/view', name: 'ArticleView', component: ArticleDetailsExt, meta: { authorities: [Authority.USER] } });
++}
++```
++Point d'ancrage dans `app/router/index.ts`, avant `export default router;` :
++```ts
++import { registerCustomRoutes } from '@/custom/router'; // custom-hook
++registerCustomRoutes(router); // custom-hook
++```
++(Remonter l'`import` en tête de fichier si ESLint l'exige.) Recopier `path` et `meta` depuis `router/entities.ts`.
++
++i18n : `src/main/webapp/i18n/fr/custom.json` (et `en/custom.json`) : `{ "custom": { "article": { "toc": "Sommaire" } } }`, utilisé par `t$('custom.article.toc')`.
++
++## Vérifier
++
++`./npmw run lint`, `./npmw test`, `./npmw run backend:unit:test` (skill `jhipster-verify`). Après une régénération : `git grep custom-hook` pour vérifier que les points d'ancrage sont toujours là.
+Index: .claude/skills/jhipster-entity/SKILL.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.claude/skills/jhipster-entity/SKILL.md b/.claude/skills/jhipster-entity/SKILL.md
+new file mode 100644
+--- /dev/null	(date 1796975017045)
++++ b/.claude/skills/jhipster-entity/SKILL.md	(date 1796975017045)
+@@ -0,0 +1,24 @@
++---
++name: jhipster-entity
++description: Créer ou modifier une entité JHipster (champ, relation, enum) dans blog-devalgas via devalgas.jdl et le générateur. À utiliser dès qu'on touche au modèle de domaine.
++---
++# Ajouter ou modifier une entité
++
++Source du modèle : `devalgas.jdl` à la racine (configs par entité dans `.jhipster/*.json`, options globales dans `.yo-rc.json`). Le générateur (`generator-jhipster` 9.5.0, devDependency) produit l'entité JPA, le repository, le `*Resource`, le changelog Liquibase, les écrans Vue, le service TS, les routes, l'i18n `fr`/`en` et les tests. On ne modifie jamais ces fichiers à la main ensuite (règle `jhipster-custom-code`).
++
++## Étapes
++
++1. `git status` doit être propre, pour pouvoir relire le diff du générateur.
++2. Modifier `devalgas.jdl` en suivant le style existant : commentaire `/** ... */` au-dessus de l'entité, validations (`required`, `maxlength`, `unique`, `pattern`), enums avec libellés (`VALUE ("Libellé")`, pas d'apostrophe droite `'` : utiliser `’`). Le JDL n'utilise aucune option `service`/`dto`/`paginate` : en ajouter une est un choix d'architecture à valider avec l'utilisateur.
++3. Générer : `npx jhipster jdl devalgas.jdl` (ajouter `--skip-install` si `node_modules` est à jour). Le générateur demande pour chaque conflit : accepter pour les fichiers générés. Le code dans `custom/` n'est pas touché.
++4. Relire le diff :
++   - nouveau changelog `src/main/resources/config/liquibase/changelog/<date>_added_entity_<Entity>.xml` inclus dans `master.xml` ;
++   - `createCache` dans `CacheConfiguration` ;
++   - route dans `router/entities.ts`, `provide` dans `entities/entities.component.ts`, lien dans `entities-menu.vue` ;
++   - `i18n/fr/<entity>.json` et `i18n/en/<entity>.json`.
++   - les points d'ancrage `custom-hook` sont toujours présents (`git grep custom-hook`) ; les remettre sinon.
++5. Vérifier (skill `jhipster-verify`) : `./npmw run backend:unit:test` et `./npmw test`.
++
++## Base dev déjà remplie
++
++Une entité modifiée régénère son changelog : son checksum change. En dev (H2 `target/h2db`), supprimer `target/h2db` pour repartir de zéro. Si une base contient des données à garder (prod), ne pas réécrire l'ancien changelog : ajouter un changelog incrémental dans `changelog/custom/` (skill `jhipster-liquibase`) et en parler à l'utilisateur avant de régénérer.
+Index: .claude/skills/jhipster-liquibase/SKILL.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.claude/skills/jhipster-liquibase/SKILL.md b/.claude/skills/jhipster-liquibase/SKILL.md
+new file mode 100644
+--- /dev/null	(date 1796975017045)
++++ b/.claude/skills/jhipster-liquibase/SKILL.md	(date 1796975017045)
+@@ -0,0 +1,33 @@
++---
++name: jhipster-liquibase
++description: Écrire une migration Liquibase à la main dans blog-devalgas (index, contrainte, données, migration incrémentale) dans changelog/custom. À utiliser pour tout changement de base qui ne passe pas par le générateur d'entité.
++---
++# Changement Liquibase manuel
++
++Bases cibles : H2 (dev) et PostgreSQL (prod, tests Testcontainers). Un changement de colonne d'une entité générée passe d'abord par `devalgas.jdl` (skill `jhipster-entity`) ; ce skill couvre ce que le générateur ne fait pas.
++
++## Étapes
++
++1. Ne jamais modifier un changeset existant, ni un changelog généré. Créer `src/main/resources/config/liquibase/changelog/custom/<AAAAMMJJHHmmss>_<description>.xml` (horodatage UTC courant).
++2. Squelette :
++   ```xml
++   <?xml version="1.0" encoding="utf-8"?>
++   <databaseChangeLog
++       xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
++       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++       xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
++
++       <changeSet id="<AAAAMMJJHHmmss>-1" author="<auteur>">
++           <createIndex indexName="idx_article_published_at" tableName="article">
++               <column name="published_at"/>
++           </createIndex>
++       </changeSet>
++   </databaseChangeLog>
++   ```
++   Lire le changelog généré de l'entité pour les vrais noms de table et colonnes (snake_case ; tables JHipster préfixées `jhi_`). Types : `${datetimeType}`, `${clobType}`, `${blobType}`, `${uuidType}`, `${floatType}`, `${timeType}`, `${now}`.
++3. Données : CSV dans `data/`, séparateur `;`, `<loadData file="config/liquibase/data/x.csv" separator=";" tableName="..." usePreparedStatements="true">`. Factices : `context="faker"` ; tests : `context="test"`.
++4. Inclure dans `master.xml`, au-dessus du needle adapté (`add-changelog`, `add-constraints-changelog` ou `add-incremental-changelog`) :
++   ```xml
++   <include file="config/liquibase/changelog/custom/<fichier>.xml" relativeToChangelogFile="false"/> <!-- custom-hook -->
++   ```
++5. Vérifier : `./npmw run backend:unit:test` (Liquibase tourne sur PostgreSQL dans les IT) ; `./npmw run backend:start` applique la migration sur H2.
+Index: .claude/skills/jhipster-rest-endpoint/SKILL.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.claude/skills/jhipster-rest-endpoint/SKILL.md b/.claude/skills/jhipster-rest-endpoint/SKILL.md
+new file mode 100644
+--- /dev/null	(date 1796975017046)
++++ b/.claude/skills/jhipster-rest-endpoint/SKILL.md	(date 1796975017046)
+@@ -0,0 +1,21 @@
++---
++name: jhipster-rest-endpoint
++description: Ajouter un endpoint REST sur mesure dans blog-devalgas (web.rest.custom), avec règles de sécurité JWT, test d'intégration et appel depuis Vue. À utiliser pour toute nouvelle route /api.
++---
++# Ajouter un endpoint REST
++
++Le code va dans les packages `custom` (règle `jhipster-custom-code`) ; exemple complet dans le skill `jhipster-custom-code`. Modèles de style : `web/rest/ArticleResource.java` et `src/test/java/com/devalgas/web/rest/ArticleResourceIT.java`.
++
++## Backend
++
++1. Logique dans `service.custom.<X>ServiceExt` (`@Service`, `@Transactional`), requêtes dans `repository.custom.<X>ExtRepository`, réponse en `service.dto.custom.<X>ExtDTO` si l'entité ne doit pas sortir telle quelle.
++2. Contrôleur `web.rest.custom.<X>ExtResource` : `@RestController`, `@RequestMapping("/api/<ressource>")` (ou `/api/admin/...` pour admin), `LOG.debug("REST request to ... : {}", x)`, `@Valid @RequestBody`, erreurs `BadRequestAlertException(message, ENTITY_NAME, "errorKey")`, réponses `ResponseUtil.wrapOrNotFound(...)` / `HeaderUtil.createEntity*Alert(...)`. Ne pas reprendre une URL + méthode déjà mappée par le `*Resource` généré (Spring refuse les mappings ambigus au démarrage).
++3. Sécurité : par défaut `/api/**` exige un JWT et `/api/admin/**` le rôle ADMIN. Rôle spécifique : `@PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")`. Endpoint public : une ligne `requestMatchers(...).permitAll() // custom-hook` dans `SecurityConfiguration`, avant `requestMatchers("/api/**").authenticated()`.
++
++## Test d'intégration
++
++`src/test/java/com/devalgas/web/rest/custom/<X>ExtResourceIT.java` : `@IntegrationTest`, `@AutoConfigureMockMvc`, `@WithMockUser`, `MockMvc`, `tools.jackson.databind.ObjectMapper`. Couvrir le cas nominal, le 401/403 (`WithUnauthenticatedMockUser`) et un 400/404. Lancer seul : `./mvnw -ntp -Dskip.installnodenpm -Dskip.npm verify -Dit.test=<X>ExtResourceIT -Dtest=NONE -Dsurefire.failIfNoSpecifiedTests=false` (Docker requis).
++
++## Frontend
++
++Méthode dans `app/custom/entities/<x>/<x>-ext.service.ts` (qui `extends` le service généré), URL sans slash initial ; erreurs via `alertService.showHttpError(error.response)` ; spec Vitest avec `vi.spyOn(axios, 'get')`.
+Index: CLAUDE.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/CLAUDE.md b/CLAUDE.md
+--- a/CLAUDE.md	(revision d1ea013948a017fe1f3d0d25186969a2af465b99)
++++ b/CLAUDE.md	(date 1796974811665)
+@@ -9,3 +9,15 @@
+ - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+ - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+ - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
++
++## JHipster (blog-devalgas)
++
++Application JHipster 9.5.0 (monolithe) : Spring Boot 4.2 / Java 21 sous `src/main/java/com/devalgas`, Vue 3 + Vite + Pinia + bootstrap-vue-next sous `src/main/webapp/app`, auth JWT stateless, Liquibase, H2 fichier en dev, PostgreSQL en prod et dans les tests (Testcontainers). Langues : `fr` (native) et `en`. Modèle de domaine : `devalgas.jdl` (11 entités, sans couche service ni DTO).
++
++- **Règle prioritaire** : ne jamais modifier un fichier généré par JHipster ; étendre dans les dossiers `custom` (SOLID, Open/Closed). Voir `.claude/rules/jhipster-custom-code.md` et le skill `jhipster-custom-code`.
++- Toujours `./mvnw` et `./npmw` (wrappers), jamais `mvn`/`npm` globaux.
++- Ne jamais supprimer ni déplacer un commentaire `jhipster-needle-*`.
++- Entité, champ ou relation : uniquement via `devalgas.jdl` + générateur (skill `jhipster-entity`).
++- Ne jamais modifier un changeset Liquibase déjà appliqué (skill `jhipster-liquibase`).
++- Couches vérifiées par ArchUnit (`TechnicalStructureTest`).
++- Règles par zone dans `.claude/rules/` ; skills : `jhipster-custom-code`, `jhipster-entity`, `jhipster-liquibase`, `jhipster-rest-endpoint`, `jhipster-verify`.

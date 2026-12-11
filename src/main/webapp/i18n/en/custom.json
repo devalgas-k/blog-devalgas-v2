@@ -1,0 +1,432 @@
+{
+  "custom": {
+    "meta": {
+      "home": "Software craftsmanship engineer near Paris: web application development, team augmentation and fixed-price websites."
+    },
+    "nav": {
+      "skip": "Skip to content",
+      "brand": "Devalgas, home",
+      "primary": "Main navigation",
+      "about": "About",
+      "skills": "Skills",
+      "services": "Services",
+      "projects": "Projects",
+      "blog": "Blog",
+      "contact": "Contact me",
+      "menu": "Menu",
+      "close": "Close menu",
+      "language": "Language",
+      "languages": {
+        "fr": "Français",
+        "en": "English"
+      },
+      "login": "Sign in"
+    },
+    "footer": {
+      "navigation": "Navigation",
+      "legal": "Legal",
+      "contact": "Contact",
+      "legalNotice": "Legal notice",
+      "privacy": "Privacy policy",
+      "cookiePolicy": "Cookie policy",
+      "manageCookies": "Manage cookies",
+      "admin": "Administration",
+      "rights": "Devalgas",
+      "contactLink": "Send a message"
+    },
+    "common": {
+      "retry": "Try again",
+      "error": "The content could not be loaded.",
+      "errorTitle": "Something went wrong",
+      "externalLink": "(opens in a new tab)",
+      "backHome": "Back to the home page",
+      "toBlog": "Read the blog"
+    },
+    "home": {
+      "about": {
+        "welcome": "Welcome,",
+        "name": "Devalgas",
+        "intro": "My name is Devalgas, I am a software craftsmanship engineer.",
+        "ctaPrimary": "Let’s talk about your project",
+        "ctaSecondary": "See the projects",
+        "portraitAlt": "Watercolour portrait of Devalgas wearing blue sunglasses, on a background of bright colours",
+        "portraitRatio": "1:1"
+      },
+      "skills": {
+        "title": "Skills",
+        "lead": "Java on the server, Angular or Vue.js in the interface, and everything that takes them to production.",
+        "empty": "Skills will be listed soon.",
+        "fallback": [
+          {
+            "name": "Java 21",
+            "category": "BACKEND"
+          },
+          {
+            "name": "Spring Boot",
+            "category": "BACKEND"
+          },
+          {
+            "name": "Spring Security",
+            "category": "BACKEND"
+          },
+          {
+            "name": "JPA / Hibernate",
+            "category": "BACKEND"
+          },
+          {
+            "name": "REST / OpenAPI",
+            "category": "BACKEND"
+          },
+          {
+            "name": "Kafka",
+            "category": "BACKEND"
+          },
+          {
+            "name": "TypeScript",
+            "category": "FRONTEND"
+          },
+          {
+            "name": "Angular",
+            "category": "FRONTEND"
+          },
+          {
+            "name": "Vue.js",
+            "category": "FRONTEND"
+          },
+          {
+            "name": "RxJS",
+            "category": "FRONTEND"
+          },
+          {
+            "name": "HTML / SCSS",
+            "category": "FRONTEND"
+          },
+          {
+            "name": "PostgreSQL",
+            "category": "DATABASE"
+          },
+          {
+            "name": "Liquibase",
+            "category": "DATABASE"
+          },
+          {
+            "name": "Redis",
+            "category": "DATABASE"
+          },
+          {
+            "name": "Docker",
+            "category": "DEVOPS"
+          },
+          {
+            "name": "Kubernetes",
+            "category": "DEVOPS"
+          },
+          {
+            "name": "GitHub Actions",
+            "category": "DEVOPS"
+          },
+          {
+            "name": "Maven",
+            "category": "DEVOPS"
+          },
+          {
+            "name": "Azure",
+            "category": "CLOUD"
+          },
+          {
+            "name": "OpenTelemetry",
+            "category": "OBSERVABILITY"
+          },
+          {
+            "name": "Prometheus",
+            "category": "OBSERVABILITY"
+          },
+          {
+            "name": "Grafana",
+            "category": "OBSERVABILITY"
+          },
+          {
+            "name": "JUnit 5",
+            "category": "OTHER"
+          },
+          {
+            "name": "Testcontainers",
+            "category": "OTHER"
+          },
+          {
+            "name": "Playwright",
+            "category": "OTHER"
+          },
+          {
+            "name": "Vitest",
+            "category": "OTHER"
+          }
+        ],
+        "layers": {
+          "interface": "Interface",
+          "server": "Server",
+          "data": "Data",
+          "delivery": "Production",
+          "quality": "Quality"
+        }
+      },
+      "services": {
+        "title": "Services",
+        "lead": "One collaboration, two ways to work.",
+        "tabsLabel": "Way of working",
+        "tabs": {
+          "regie": "Team augmentation",
+          "forfait": "Fixed price"
+        },
+        "regie": {
+          "title": "I join your team",
+          "items": [
+            "I fit naturally into your team and your ways of working.",
+            "On site or remote.",
+            "From proof of concept to large-scale production.",
+            "Flexible collaboration that follows your needs and pace."
+          ],
+          "cta": "Let’s talk about your needs and my availability"
+        },
+        "forfait": {
+          "title": "I deliver your project",
+          "description": "Design, build and launch: support from start to finish.",
+          "zone": "Based in Colombes, working in and around Paris or remotely.",
+          "from": "From",
+          "onQuote": "On quote",
+          "quoteNote": "Free, detailed quote within 48 hours.",
+          "cta": "Ask for a quote",
+          "fallback": [
+            {
+              "title": "Showcase website",
+              "description": "A professional website that shows your business and brings in new clients.",
+              "priceFrom": 1500,
+              "subject": "SITE_VITRINE"
+            },
+            {
+              "title": "Web application",
+              "description": "A tailored solution to launch a product or make a team’s daily work simpler. Scoping, design, development and deployment.",
+              "subject": "APPLICATION_WEB"
+            }
+          ]
+        },
+        "domains": {
+          "title": "Areas of work",
+          "intro": "Team augmentation or fixed price, here is where I can put my skills to work for you.",
+          "fallback": [
+            {
+              "title": "Build lasting solutions",
+              "description": "Web applications, SaaS platforms and business tools, from the first idea to production."
+            },
+            {
+              "title": "Evolve your applications",
+              "description": "Technical modernisation, framework migration, refactoring, reliability, performance and maintainability."
+            },
+            {
+              "title": "Start on solid ground",
+              "description": "Technology choices, software architecture, code review and technical foundations."
+            },
+            {
+              "title": "Put AI to work in your projects",
+              "description": "AI API integration (OpenAI, Claude…), workflow automation and smart features."
+            },
+            {
+              "title": "Join your engineering teams",
+              "description": "Your methods, tools and sprints; working alongside developers or on my own."
+            }
+          ]
+        }
+      },
+      "projects": {
+        "title": "Projects",
+        "lead": "Work I have delivered, its context and what it changed.",
+        "empty": "Projects are coming soon.",
+        "demo": "See the demo",
+        "source": "See the code",
+        "technologies": "Technologies",
+        "coverRatio": "16:10",
+        "since": "since {year}"
+      },
+      "contact": {
+        "title": "Let’s talk about your project",
+        "lead": "A mission, a website, an application or a question: write to me, I answer personally.",
+        "email": "",
+        "emailLabel": "E-mail",
+        "locationLabel": "Location",
+        "location": "Colombes, in and around Paris, or remote",
+        "quoteLabel": "Quote",
+        "quote": "Free and detailed within 48 hours",
+        "form": {
+          "title": "Contact form",
+          "name": "Name",
+          "email": "E-mail address",
+          "subject": "Subject",
+          "subjectPlaceholder": "Choose a subject",
+          "message": "Message",
+          "messageHelp": "At least 20 characters.",
+          "consent": "I agree that my data is used to answer my request.",
+          "privacyLink": "Privacy policy",
+          "honeypot": "Leave this field empty",
+          "submit": "Send the message",
+          "sending": "Sending…",
+          "successTitle": "Message sent",
+          "successText": "Thank you {name}, your message has been received. I will get back to you soon.",
+          "again": "Send another message",
+          "errorSummary": "The form has errors.",
+          "rateLimited": "Too many messages sent. Please try again in a few minutes.",
+          "network": "The message could not be sent. Check your connection and try again."
+        }
+      }
+    },
+    "validation": {
+      "required": "This field is required.",
+      "email": "Enter a valid e-mail address.",
+      "minLength": "At least {min} characters.",
+      "maxLength": "At most {max} characters.",
+      "consent": "Tick this box to continue.",
+      "counter": "{count} / {max}"
+    },
+    "blog": {
+      "title": "Blog",
+      "lead": "Field notes on Java, Spring Boot, front-end, DevOps and applied AI.",
+      "searchLabel": "Search articles",
+      "clearSearch": "Clear the search",
+      "categories": "Categories",
+      "all": "All",
+      "readingTime": "{count} min read",
+      "empty": "No article published yet.",
+      "noResults": "No article matches your search.",
+      "pagination": "Pagination",
+      "previousPage": "Newer articles",
+      "nextPage": "Older articles",
+      "page": "Page {page}",
+      "back": "All articles",
+      "toc": "Contents",
+      "publishedOn": "Published on {date}",
+      "updatedOn": "Updated on {date}",
+      "previous": "Previous article",
+      "next": "Next article",
+      "copy": "Copy",
+      "copied": "Copied",
+      "progress": "Reading progress",
+      "servicesInvite": "A project that needs this kind of skills?",
+      "servicesLink": "See my services",
+      "tags": "Tags",
+      "siblings": "More articles"
+    },
+    "newsletter": {
+      "title": "The newsletter",
+      "lead": "One e-mail when a new article is out. Nothing more, and one-click unsubscribe.",
+      "email": "E-mail address",
+      "consent": "I agree to receive the Devalgas newsletter.",
+      "submit": "Subscribe",
+      "sending": "Subscribing…",
+      "successTitle": "Check your inbox",
+      "successText": "A confirmation link has just been sent to you.",
+      "error": "The subscription could not be saved. Please try again in a moment.",
+      "confirm": {
+        "title": "Subscription confirmation",
+        "loading": "Checking the link…",
+        "successTitle": "Subscription confirmed",
+        "successText": "Thank you. You will get an e-mail for each new article.",
+        "invalidTitle": "Invalid or expired link",
+        "invalidText": "This link no longer works. You can subscribe again from the blog."
+      },
+      "unsubscribe": {
+        "title": "Unsubscribe",
+        "text": "Confirm that you no longer want to receive the newsletter.",
+        "button": "Unsubscribe",
+        "sending": "Unsubscribing…",
+        "doneTitle": "You are unsubscribed",
+        "doneText": "You will no longer receive the newsletter. You can subscribe again at any time.",
+        "invalidTitle": "Invalid link",
+        "invalidText": "This unsubscribe link is not valid."
+      }
+    },
+    "cookies": {
+      "banner": {
+        "title": "Cookies",
+        "text": "Necessary cookies make the site work. Audience measurement cookies are only set with your consent.",
+        "accept": "Accept all",
+        "reject": "Reject all",
+        "customize": "Customise"
+      },
+      "prefs": {
+        "title": "Cookie preferences",
+        "intro": "Choose which cookies you accept. You can change your mind at any time from the footer.",
+        "necessary": "Necessary cookies",
+        "necessaryText": "Required for the site to work: language, cookie choice, administration session.",
+        "alwaysOn": "Always on",
+        "analytics": "Analytics cookies",
+        "analyticsText": "Audience measurement, pages viewed, browsing statistics and site performance.",
+        "save": "Save my preferences",
+        "rejectAll": "Reject all",
+        "withdraw": "Withdraw my consent",
+        "close": "Close"
+      }
+    },
+    "legal": {
+      "updated": "Updated: December 2026",
+      "todo": "To be completed by Devalgas.",
+      "manageCookies": "Manage my cookies",
+      "legal": {
+        "title": "Legal notice",
+        "sections": [
+          {
+            "title": "Publisher",
+            "text": "Name, legal status, address, company number and contact of the publisher."
+          },
+          {
+            "title": "Hosting",
+            "text": "Name, address and contact of the hosting provider."
+          },
+          {
+            "title": "Intellectual property",
+            "text": "Terms for reusing the content of the site."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Privacy policy",
+        "sections": [
+          {
+            "title": "Data collected",
+            "text": "Contact form (name, e-mail, subject, message), newsletter (e-mail), cookie choices."
+          },
+          {
+            "title": "Purposes and retention",
+            "text": "Why each piece of data is collected and how long it is kept."
+          },
+          {
+            "title": "Your rights",
+            "text": "Access, correction, deletion, objection: how to exercise your rights and contact the CNIL."
+          }
+        ]
+      },
+      "cookies": {
+        "title": "Cookie policy",
+        "sections": [
+          {
+            "title": "Necessary cookies",
+            "text": "List of the cookies and storage the site needs to work."
+          },
+          {
+            "title": "Audience measurement",
+            "text": "Tool used, data measured and retention period, only with your consent."
+          }
+        ]
+      }
+    },
+    "notFound": {
+      "title": "Page not found",
+      "text": "This address leads nowhere. It may have changed, or never existed."
+    },
+    "metrics": {
+      "ascender": "ascender",
+      "capHeight": "cap height",
+      "xHeight": "x-height",
+      "baseline": "baseline",
+      "descender": "descender"
+    }
+  }
+}

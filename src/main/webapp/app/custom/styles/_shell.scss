@@ -1,0 +1,55 @@
+// Hides the generated back-office shell while a public route is shown (CTD 1 I.3, option A).
+// Nothing here applies once the `dv-public` class is removed from <html>.
+html.dv-public {
+  .ribbon,
+  #footer.footer {
+    display: none;
+  }
+
+  // A signed-in user keeps the back-office navbar above the public header.
+  &:not(.dv-admin) #app-header {
+    display: none;
+  }
+
+  #app > .container-fluid {
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+
+  .card.jh-card {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+}
+
+// Signed-in user: the generated navbar sits above, and the public header sticks below it instead of covering it.
+html.dv-public.dv-admin {
+  #app-header {
+    position: relative;
+    z-index: 60;
+  }
+
+  .dv-header {
+    position: sticky;
+  }
+
+  .dv-main {
+    padding-top: 0;
+  }
+
+  // The mobile menu hangs from the sticky header; the page stays scrollable so the header can reach the top.
+  .dv-header__panel {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(100dvh - var(--header-height));
+  }
+
+  &.dv-menu-open {
+    overflow: auto;
+  }
+}

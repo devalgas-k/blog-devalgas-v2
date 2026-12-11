@@ -1,0 +1,234 @@
+@use 'tokens' as *;
+
+html.dv-public {
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  background: var(--color-paper);
+  scrollbar-color: var(--color-rule) var(--color-paper);
+}
+
+html.dv-public body {
+  overflow-x: clip;
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--color-accent);
+}
+
+.dv-public {
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-synthesis: none;
+    font-optical-sizing: auto;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.02;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .dv-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .dv-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dv-container {
+    width: min(100% - 2 * var(--page-margin), var(--container));
+    margin-inline: auto;
+  }
+
+  .dv-grid {
+    display: grid;
+    gap: var(--gutter);
+    grid-template-columns: minmax(0, 1fr);
+
+    @include dv-up(lg) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .dv-section {
+    padding-block: var(--space-section) var(--space-section-end);
+  }
+
+  .dv-section + .dv-section {
+    border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-rule) 45%, transparent);
+  }
+
+  .dv-section-head {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+    max-width: 44rem;
+
+    h2 {
+      font-size: var(--title-lg);
+    }
+
+    p {
+      font-size: var(--text-lg);
+      max-width: 52ch;
+    }
+  }
+
+  .dv-page-header {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-8) var(--space-7);
+
+    h1 {
+      font-size: var(--title-xl);
+      max-width: 20ch;
+    }
+
+    p {
+      font-size: var(--text-lg);
+      max-width: 52ch;
+    }
+  }
+
+  .dv-skip-link {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 100;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    border-radius: var(--radius-control);
+    transform: translateY(-200%);
+  }
+
+  .dv-skip-link:focus-visible {
+    transform: none;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* Reveal: content is visible by default; hidden first only when JS runs and motion is allowed. */
+  &.dv-js [data-reveal='out'] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  [data-reveal='in'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-medium) var(--ease-out),
+      transform var(--dur-medium) var(--ease-out);
+  }
+
+  .dv-page-enter-active,
+  .dv-page-leave-active {
+    transition: opacity var(--dur-short) var(--ease-out);
+  }
+
+  .dv-page-enter-from,
+  .dv-page-leave-to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-public *,
+  .dv-public *::before,
+  .dv-public *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Narrow pages (newsletter confirmation and unsubscribe) */
+.dv-public .dv-narrow {
+  display: grid;
+  gap: var(--space-5);
+  max-width: min(100% - 2 * var(--page-margin), 40rem);
+  padding-bottom: var(--space-8);
+}
+
+.dv-public .dv-narrow__sheet {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.dv-public .dv-narrow__home {
+  margin-top: var(--space-4);
+}
+
+/* The page behind the open mobile menu does not scroll. */
+html.dv-public.dv-menu-open {
+  overflow: hidden;
+}

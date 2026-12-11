@@ -1,0 +1,15 @@
+/* Hallmark · shape: Feature Stack · genre: editorial · theme: Studio (by request) · job: hire · draw: ba45f9
+ * hero: Corridor (wordmark with real Hedvig metric guides, portrait in a crop-marked proof) · nav: slab · footer: mast · imagery: the user's portrait, project covers · signature: the name set in Hedvig with its true font metrics drawn and measurable under the pointer
+ * axes: dark/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · brand: Devalgas (Bootswatch Solar palette, logo-app.png) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the blog index stays a classic list; the home page varies through tabs, an accordion index and a ruled expertise list instead of card grids */
+/* waive: theme palette replaced by the Solar palette required by the user (CTD 1 v1.1, D.3); dark ground, single yellow accent kept */
+
+// Entry point of the public site styles, imported once by PublicLayoutExt (CTR 1, B.5).
+// Every rule is scoped under .dv-public / html.dv-public, except the :root tokens.
+@use 'fonts'; // plain CSS @import rules first
+@use 'tokens';
+@use 'base';
+@use 'shell';
+@use 'construction';
+@use 'components';
+@use 'prose';

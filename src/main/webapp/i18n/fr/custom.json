@@ -1,0 +1,432 @@
+{
+  "custom": {
+    "meta": {
+      "home": "Ingénieur logiciel craftsmanship à Colombes : développement d’applications web, missions en régie et sites au forfait."
+    },
+    "nav": {
+      "skip": "Aller au contenu",
+      "brand": "Devalgas, accueil",
+      "primary": "Navigation principale",
+      "about": "À propos",
+      "skills": "Compétences",
+      "services": "Services",
+      "projects": "Projets",
+      "blog": "Blog",
+      "contact": "Me contacter",
+      "menu": "Menu",
+      "close": "Fermer le menu",
+      "language": "Langue",
+      "languages": {
+        "fr": "Français",
+        "en": "English"
+      },
+      "login": "Se connecter"
+    },
+    "footer": {
+      "navigation": "Navigation",
+      "legal": "Informations légales",
+      "contact": "Contact",
+      "legalNotice": "Mentions légales",
+      "privacy": "Politique de confidentialité",
+      "cookiePolicy": "Politique de cookies",
+      "manageCookies": "Gestion des cookies",
+      "admin": "Espace d’administration",
+      "rights": "Devalgas",
+      "contactLink": "Écrire un message"
+    },
+    "common": {
+      "retry": "Réessayer",
+      "error": "Le contenu n’a pas pu être chargé.",
+      "errorTitle": "Un problème est survenu",
+      "externalLink": "(s’ouvre dans un nouvel onglet)",
+      "backHome": "Retour à l’accueil",
+      "toBlog": "Lire le blog"
+    },
+    "home": {
+      "about": {
+        "welcome": "Bienvenue,",
+        "name": "Devalgas",
+        "intro": "Je m’appelle Devalgas, je suis ingénieur logiciel craftsmanship.",
+        "ctaPrimary": "Parlons de votre projet",
+        "ctaSecondary": "Voir les projets",
+        "portraitAlt": "Portrait de Devalgas à l’aquarelle, lunettes de soleil bleues, sur un fond de couleurs vives",
+        "portraitRatio": "1:1"
+      },
+      "skills": {
+        "title": "Compétences",
+        "lead": "Java côté serveur, Angular ou Vue.js côté interface, et tout ce qui les mène jusqu'en production.",
+        "empty": "Les compétences seront bientôt affichées.",
+        "fallback": [
+          {
+            "name": "Java 21",
+            "category": "BACKEND"
+          },
+          {
+            "name": "Spring Boot",
+            "category": "BACKEND"
+          },
+          {
+            "name": "Spring Security",
+            "category": "BACKEND"
+          },
+          {
+            "name": "JPA / Hibernate",
+            "category": "BACKEND"
+          },
+          {
+            "name": "REST / OpenAPI",
+            "category": "BACKEND"
+          },
+          {
+            "name": "Kafka",
+            "category": "BACKEND"
+          },
+          {
+            "name": "TypeScript",
+            "category": "FRONTEND"
+          },
+          {
+            "name": "Angular",
+            "category": "FRONTEND"
+          },
+          {
+            "name": "Vue.js",
+            "category": "FRONTEND"
+          },
+          {
+            "name": "RxJS",
+            "category": "FRONTEND"
+          },
+          {
+            "name": "HTML / SCSS",
+            "category": "FRONTEND"
+          },
+          {
+            "name": "PostgreSQL",
+            "category": "DATABASE"
+          },
+          {
+            "name": "Liquibase",
+            "category": "DATABASE"
+          },
+          {
+            "name": "Redis",
+            "category": "DATABASE"
+          },
+          {
+            "name": "Docker",
+            "category": "DEVOPS"
+          },
+          {
+            "name": "Kubernetes",
+            "category": "DEVOPS"
+          },
+          {
+            "name": "GitHub Actions",
+            "category": "DEVOPS"
+          },
+          {
+            "name": "Maven",
+            "category": "DEVOPS"
+          },
+          {
+            "name": "Azure",
+            "category": "CLOUD"
+          },
+          {
+            "name": "OpenTelemetry",
+            "category": "OBSERVABILITY"
+          },
+          {
+            "name": "Prometheus",
+            "category": "OBSERVABILITY"
+          },
+          {
+            "name": "Grafana",
+            "category": "OBSERVABILITY"
+          },
+          {
+            "name": "JUnit 5",
+            "category": "OTHER"
+          },
+          {
+            "name": "Testcontainers",
+            "category": "OTHER"
+          },
+          {
+            "name": "Playwright",
+            "category": "OTHER"
+          },
+          {
+            "name": "Vitest",
+            "category": "OTHER"
+          }
+        ],
+        "layers": {
+          "interface": "Interface",
+          "server": "Serveur",
+          "data": "Données",
+          "delivery": "Production",
+          "quality": "Qualité"
+        }
+      },
+      "services": {
+        "title": "Services",
+        "lead": "Une collaboration, deux possibilités.",
+        "tabsLabel": "Mode de collaboration",
+        "tabs": {
+          "regie": "En régie",
+          "forfait": "Au forfait"
+        },
+        "regie": {
+          "title": "Je rejoins votre équipe",
+          "items": [
+            "Intégration naturelle aux équipes et méthodes de travail.",
+            "Présence à distance ou dans les locaux du client.",
+            "De la preuve de concept (POC) à la mise en production à grande échelle.",
+            "Collaboration flexible selon les besoins et le rythme."
+          ],
+          "cta": "Parlons de vos besoins et de mes disponibilités"
+        },
+        "forfait": {
+          "title": "Je livre votre projet",
+          "description": "Concevoir, développer et mettre en ligne : un accompagnement de A à Z.",
+          "zone": "Basé à Colombes, interventions à Paris et alentours ou à distance.",
+          "from": "À partir de",
+          "onQuote": "Sur devis",
+          "quoteNote": "Devis gratuit et détaillé sous 48 h.",
+          "cta": "Demander un devis",
+          "fallback": [
+            {
+              "title": "Site vitrine",
+              "description": "Site professionnel pour valoriser l’activité et attirer de nouveaux clients.",
+              "priceFrom": 1500,
+              "subject": "SITE_VITRINE"
+            },
+            {
+              "title": "Application web",
+              "description": "Solution sur mesure pour concrétiser un produit ou simplifier le quotidien d’une équipe. Cadrage, conception, développement et déploiement.",
+              "subject": "APPLICATION_WEB"
+            }
+          ]
+        },
+        "domains": {
+          "title": "Domaines d’intervention",
+          "intro": "En régie ou au forfait, découvrez les domaines dans lesquels je mets mes compétences à votre service.",
+          "fallback": [
+            {
+              "title": "Concevoir des solutions durables",
+              "description": "Développement d’applications web, plateformes SaaS et outils métier, de la réflexion à la mise en production."
+            },
+            {
+              "title": "Faire évoluer vos applications",
+              "description": "Modernisation technique, migration de framework, refonte de code, fiabilité, performances et maintenabilité."
+            },
+            {
+              "title": "Partir sur de bonnes bases",
+              "description": "Choix technologiques, architecture logicielle, revue de code et fondations techniques."
+            },
+            {
+              "title": "Mettre l’IA au service de vos projets",
+              "description": "Intégration d’APIs IA (OpenAI, Claude…), automatisation de workflows et fonctionnalités intelligentes."
+            },
+            {
+              "title": "M’intégrer à vos équipes techniques",
+              "description": "Intégration aux méthodes, outils et sprints ; collaboration avec les développeurs ou autonomie."
+            }
+          ]
+        }
+      },
+      "projects": {
+        "title": "Projets",
+        "lead": "Des réalisations, leur contexte et ce qu’elles ont changé.",
+        "empty": "Les projets arrivent bientôt.",
+        "demo": "Voir la démo",
+        "source": "Voir le code",
+        "technologies": "Technologies",
+        "coverRatio": "16:10",
+        "since": "depuis {year}"
+      },
+      "contact": {
+        "title": "Parlons de votre projet",
+        "lead": "Une mission, un site, une application ou une question : écrivez-moi, je réponds personnellement.",
+        "email": "",
+        "emailLabel": "E-mail",
+        "locationLabel": "Localisation",
+        "location": "Colombes, Paris et alentours, ou à distance",
+        "quoteLabel": "Devis",
+        "quote": "Gratuit et détaillé sous 48 h",
+        "form": {
+          "title": "Formulaire de contact",
+          "name": "Nom",
+          "email": "Adresse e-mail",
+          "subject": "Objet de la demande",
+          "subjectPlaceholder": "Choisissez un objet",
+          "message": "Message",
+          "messageHelp": "20 caractères au minimum.",
+          "consent": "J’accepte que mes données soient utilisées pour répondre à ma demande.",
+          "privacyLink": "Politique de confidentialité",
+          "honeypot": "Ne pas remplir ce champ",
+          "submit": "Envoyer le message",
+          "sending": "Envoi…",
+          "successTitle": "Message envoyé",
+          "successText": "Merci {name}, votre message a bien été reçu. Je vous réponds au plus vite.",
+          "again": "Envoyer un autre message",
+          "errorSummary": "Le formulaire contient des erreurs.",
+          "rateLimited": "Trop de messages envoyés. Réessayez dans quelques minutes.",
+          "network": "Le message n’a pas pu être envoyé. Vérifiez votre connexion et réessayez."
+        }
+      }
+    },
+    "validation": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "minLength": "{min} caractères au minimum.",
+      "maxLength": "{max} caractères au maximum.",
+      "consent": "Cochez cette case pour continuer.",
+      "counter": "{count} / {max}"
+    },
+    "blog": {
+      "title": "Blog",
+      "lead": "Notes de terrain sur Java, Spring Boot, le front-end, le DevOps et l’IA appliquée.",
+      "searchLabel": "Rechercher un article",
+      "clearSearch": "Effacer la recherche",
+      "categories": "Catégories",
+      "all": "Tous",
+      "readingTime": "{count} min de lecture",
+      "empty": "Aucun article publié pour le moment.",
+      "noResults": "Aucun article ne correspond à votre recherche.",
+      "pagination": "Pagination",
+      "previousPage": "Articles plus récents",
+      "nextPage": "Articles plus anciens",
+      "page": "Page {page}",
+      "back": "Tous les articles",
+      "toc": "Sommaire",
+      "publishedOn": "Publié le {date}",
+      "updatedOn": "Mis à jour le {date}",
+      "previous": "Article précédent",
+      "next": "Article suivant",
+      "copy": "Copier",
+      "copied": "Copié",
+      "progress": "Progression de la lecture",
+      "servicesInvite": "Un projet qui demande ce genre de compétences ?",
+      "servicesLink": "Découvrir mes services",
+      "tags": "Tags",
+      "siblings": "Autres articles"
+    },
+    "newsletter": {
+      "title": "La newsletter",
+      "lead": "Un e-mail quand un nouvel article paraît. Pas plus, et désinscription en un clic.",
+      "email": "Adresse e-mail",
+      "consent": "J’accepte de recevoir la newsletter de Devalgas.",
+      "submit": "S’abonner",
+      "sending": "Inscription…",
+      "successTitle": "Vérifiez votre boîte",
+      "successText": "Un lien de confirmation vient de vous être envoyé.",
+      "error": "L’inscription n’a pas pu être enregistrée. Réessayez dans un instant.",
+      "confirm": {
+        "title": "Confirmation d’inscription",
+        "loading": "Vérification du lien…",
+        "successTitle": "Inscription confirmée",
+        "successText": "Merci. Vous recevrez un e-mail à chaque nouvel article.",
+        "invalidTitle": "Lien invalide ou expiré",
+        "invalidText": "Ce lien ne fonctionne plus. Vous pouvez vous réinscrire depuis le blog."
+      },
+      "unsubscribe": {
+        "title": "Désabonnement",
+        "text": "Confirmez que vous ne souhaitez plus recevoir la newsletter.",
+        "button": "Me désabonner",
+        "sending": "Désabonnement…",
+        "doneTitle": "Vous êtes désabonné",
+        "doneText": "Vous ne recevrez plus la newsletter. Vous pouvez vous réinscrire à tout moment.",
+        "invalidTitle": "Lien invalide",
+        "invalidText": "Ce lien de désabonnement n’est pas valide."
+      }
+    },
+    "cookies": {
+      "banner": {
+        "title": "Cookies",
+        "text": "Les cookies nécessaires font fonctionner le site. Les cookies de mesure d’audience ne sont déposés qu’avec votre accord.",
+        "accept": "Tout accepter",
+        "reject": "Tout refuser",
+        "customize": "Personnaliser"
+      },
+      "prefs": {
+        "title": "Préférences des cookies",
+        "intro": "Choisissez les cookies que vous acceptez. Vous pouvez changer d’avis à tout moment depuis le pied de page.",
+        "necessary": "Cookies nécessaires",
+        "necessaryText": "Indispensables au fonctionnement du site : langue, choix de cookies, session d’administration.",
+        "alwaysOn": "Toujours actifs",
+        "analytics": "Cookies Analytics",
+        "analyticsText": "Mesure de fréquentation, pages consultées, statistiques de navigation et performances du site.",
+        "save": "Enregistrer mes préférences",
+        "rejectAll": "Tout refuser",
+        "withdraw": "Retirer mon consentement",
+        "close": "Fermer"
+      }
+    },
+    "legal": {
+      "updated": "Mise à jour : décembre 2026",
+      "todo": "À compléter par Devalgas.",
+      "manageCookies": "Gérer mes cookies",
+      "legal": {
+        "title": "Mentions légales",
+        "sections": [
+          {
+            "title": "Éditeur du site",
+            "text": "Nom, statut juridique, adresse, numéro SIRET et contact de l’éditeur."
+          },
+          {
+            "title": "Hébergement",
+            "text": "Nom, adresse et contact de l’hébergeur."
+          },
+          {
+            "title": "Propriété intellectuelle",
+            "text": "Conditions de réutilisation des contenus du site."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Politique de confidentialité",
+        "sections": [
+          {
+            "title": "Données collectées",
+            "text": "Formulaire de contact (nom, e-mail, objet, message), newsletter (e-mail), choix de cookies."
+          },
+          {
+            "title": "Finalités et durées de conservation",
+            "text": "Pourquoi chaque donnée est collectée et combien de temps elle est conservée."
+          },
+          {
+            "title": "Vos droits",
+            "text": "Accès, rectification, effacement, opposition : comment exercer vos droits et contacter la CNIL."
+          }
+        ]
+      },
+      "cookies": {
+        "title": "Politique de cookies",
+        "sections": [
+          {
+            "title": "Cookies nécessaires",
+            "text": "Liste des cookies et stockages indispensables au fonctionnement du site."
+          },
+          {
+            "title": "Mesure d’audience",
+            "text": "Outil utilisé, données mesurées et durée de conservation, uniquement avec votre accord."
+          }
+        ]
+      }
+    },
+    "notFound": {
+      "title": "Page introuvable",
+      "text": "Cette adresse ne mène nulle part. Elle a peut-être changé, ou n’a jamais existé."
+    },
+    "metrics": {
+      "ascender": "hampe",
+      "capHeight": "capitale",
+      "xHeight": "hauteur d’x",
+      "baseline": "ligne de base",
+      "descender": "jambage"
+    }
+  }
+}

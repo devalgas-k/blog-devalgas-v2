@@ -6,6 +6,7 @@ import account from '@/router/account';
 import admin from '@/router/admin';
 import entities from '@/router/entities';
 import pages from '@/router/pages';
+import { registerCustomRoutes } from '@/custom/router'; // custom-hook
 
 export const createRouter = () =>
   createVueRouter({
@@ -36,6 +37,7 @@ export const createRouter = () =>
   });
 
 const router = createRouter();
+registerCustomRoutes(router); // custom-hook
 
 router.beforeResolve(async to => {
   if (!to.matched.length) {

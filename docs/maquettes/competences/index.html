@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><style>
+@font-face{font-family:H;src:url(hedvig.woff2)} @font-face{font-family:G;src:url(geist.woff2);font-weight:100 900}
+:root{--paper:#002b36;--ink:#fdf6e3;--ink2:#93a1a1;--rule:#586e75;--accent:#b58900;--gutter:1.5rem;--m:clamp(1.25rem,4vw,3rem)}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.6 G}
+.c{max-width:72rem;margin:0 auto;padding:3.5rem var(--m) 2.5rem}
+h2{font:400 clamp(2.5rem,5vw,3.5rem)/1.05 H;margin:0 0 1rem} .lead{color:var(--ink2);font-size:1.25rem;max-width:44ch;margin:0 0 3rem}
+.stack{border-bottom:1px solid color-mix(in oklab,var(--rule) 60%,transparent)}
+.layer{display:grid;gap:.75rem var(--gutter);padding:1.5rem 0;border-top:1px solid color-mix(in oklab,var(--rule) 60%,transparent)}
+.layer.hover{border-top-color:var(--accent)}
+@media(min-width:768px){.layer{grid-template-columns:repeat(12,minmax(0,1fr));align-items:baseline} h3{grid-column:1/span 3} ul{grid-column:4/-1}}
+h3{margin:0;color:var(--ink2);font:500 .875rem/1.4 G}
+ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.5rem}
+li{font:400 1.25rem/1.2 H;color:var(--ink2)} li.p{color:var(--ink);font-size:clamp(1.75rem,2.5vw,2rem)}
+</style><body><div class="c"><h2>Compétences</h2><p class="lead">Java côté serveur, Angular ou Vue.js côté interface, et tout ce qui les mène jusqu'en production.</p><div class="stack"><section class="layer"><h3>Interface</h3><ul><li class="p">TypeScript</li><li class="p">Angular</li><li class="p">Vue.js</li><li class="">RxJS</li><li class="">HTML / SCSS</li></ul></section><section class="layer hover"><h3>Serveur</h3><ul><li class="p">Java 21</li><li class="p">Spring Boot</li><li class="p">Spring Security</li><li class="">JPA / Hibernate</li><li class="">REST / OpenAPI</li><li class="">Kafka</li></ul></section><section class="layer"><h3>Données</h3><ul><li class="p">PostgreSQL</li><li class="p">Liquibase</li><li class="p">Redis</li></ul></section><section class="layer"><h3>Production</h3><ul><li class="p">Docker</li><li class="p">Kubernetes</li><li class="p">GitHub Actions</li><li class="">Maven</li><li class="">Azure</li></ul></section><section class="layer"><h3>Qualité</h3><ul><li class="p">OpenTelemetry</li><li class="p">Prometheus</li><li class="p">Grafana</li><li class="">JUnit 5</li><li class="">Testcontainers</li><li class="">Playwright</li><li class="">Vitest</li></ul></section></div></div></body></html>

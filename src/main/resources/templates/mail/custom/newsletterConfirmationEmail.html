@@ -1,0 +1,18 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" lang="fr">
+  <head>
+    <title th:text="#{custom.email.newsletter.title}">Confirmez votre inscription</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  </head>
+  <body>
+    <p th:text="#{custom.email.newsletter.greeting}">Bonjour,</p>
+    <p th:text="#{custom.email.newsletter.text1}">Merci pour votre inscription. Confirmez-la en ouvrant ce lien :</p>
+    <p><a th:href="${confirmUrl}" th:text="${confirmUrl}">Lien de confirmation</a></p>
+    <p th:text="#{custom.email.newsletter.text2}">Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.</p>
+    <p>
+      <span th:text="#{custom.email.newsletter.unsubscribe}">Pour vous désabonner à tout moment :</span>
+      <a th:href="${unsubscribeUrl}" th:text="${unsubscribeUrl}">Lien de désabonnement</a>
+    </p>
+    <p><em th:text="#{custom.email.newsletter.signature}">Devalgas</em></p>
+  </body>
+</html>

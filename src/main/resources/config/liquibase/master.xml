@@ -34,5 +34,8 @@
     <include file="config/liquibase/changelog/20261211071410_added_entity_constraints_Project.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20261211071413_added_entity_constraints_Article.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <include file="config/liquibase/changelog/custom/20261211160000_seed_fullstack_technologies.xml" relativeToChangelogFile="false"/> <!-- custom-hook -->
+<!--    <include file="config/liquibase/changelog/custom/20261211203000_remove_fake_technologies.xml" relativeToChangelogFile="false"/> &lt;!&ndash; custom-hook &ndash;&gt;-->
+<!--    <include file="config/liquibase/changelog/custom/20261211203500_remove_fake_projects.xml" relativeToChangelogFile="false"/> &lt;!&ndash; custom-hook &ndash;&gt;-->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>
