@@ -1,0 +1,47 @@
+{
+  "annotations": {
+    "changelogDate": "20261211071408"
+  },
+  "applications": ["*"],
+  "documentation": "============================================================\\nPORTFOLIO - EXPERTISE\\n============================================================",
+  "fields": [
+    {
+      "fieldName": "title",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "slug",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "pattern", "maxlength"],
+      "fieldValidateRulesMaxlength": "180",
+      "fieldValidateRulesPattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "TextBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "icon",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "displayOrder",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "active",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Expertise",
+  "relationships": [],
+  "searchEngine": "no"
+}

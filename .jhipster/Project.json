@@ -1,0 +1,93 @@
+{
+  "annotations": {
+    "changelogDate": "20261211071410"
+  },
+  "applications": ["*"],
+  "documentation": "============================================================\\nPORTFOLIO - PROJECTS\\ncontext / solution / results fusionnés en contentMd :\\nsections en titres H2. contentHtml est le rendu assaini.\\n============================================================",
+  "fields": [
+    {
+      "fieldName": "title",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "180"
+    },
+    {
+      "fieldName": "slug",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "pattern", "maxlength"],
+      "fieldValidateRulesMaxlength": "200",
+      "fieldValidateRulesPattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    {
+      "fieldName": "summary",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "contentMd",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "contentHtml",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "coverPath",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "demoUrl",
+      "fieldType": "String",
+      "fieldValidateRules": ["pattern", "maxlength"],
+      "fieldValidateRulesMaxlength": "500",
+      "fieldValidateRulesPattern": "^https:\\/\\/.+"
+    },
+    {
+      "fieldName": "sourceCodeUrl",
+      "fieldType": "String",
+      "fieldValidateRules": ["pattern", "maxlength"],
+      "fieldValidateRulesMaxlength": "500",
+      "fieldValidateRulesPattern": "^https:\\/\\/.+"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "ProjectStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "IN_PROGRESS (En cours),COMPLETED (Terminé),ARCHIVED (Archivé)"
+    },
+    {
+      "fieldName": "featured",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "startDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "endDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "displayOrder",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    }
+  ],
+  "name": "Project",
+  "relationships": [
+    {
+      "otherEntityField": "name",
+      "otherEntityName": "technology",
+      "otherEntityRelationshipName": "projects",
+      "relationshipName": "technologies",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no"
+}

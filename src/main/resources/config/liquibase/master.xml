@@ -19,7 +19,20 @@
     <property name="timeType" value="time(6)" dbms="postgresql"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071406_added_entity_Skill.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071407_added_entity_Technology.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071408_added_entity_Expertise.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071409_added_entity_ServiceOffering.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071410_added_entity_Project.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071411_added_entity_Category.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071412_added_entity_Tag.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071413_added_entity_Article.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071414_added_entity_ContactMessage.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071415_added_entity_NewsletterSubscription.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071416_added_entity_CookieConsent.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20261211071410_added_entity_constraints_Project.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261211071413_added_entity_constraints_Article.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

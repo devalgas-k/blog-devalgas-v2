@@ -1,0 +1,9 @@
+{
+  "blogDevalgasApp": {
+    "ServiceType": {
+      "null": "",
+      "REGIE": "Mission en régie",
+      "FORFAIT": "Prestation au forfait"
+    }
+  }
+}

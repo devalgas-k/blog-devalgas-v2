@@ -1,0 +1,10 @@
+{
+  "blogDevalgasApp": {
+    "NewsletterStatus": {
+      "null": "",
+      "PENDING": "En attente de confirmation",
+      "CONFIRMED": "Abonné",
+      "UNSUBSCRIBED": "Désabonné"
+    }
+  }
+}

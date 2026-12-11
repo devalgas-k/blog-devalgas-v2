@@ -1,0 +1,57 @@
+{
+  "annotations": {
+    "changelogDate": "20261211071407"
+  },
+  "applications": ["*"],
+  "documentation": "============================================================\\nPORTFOLIO - TECHNOLOGIES\\nlogoUrl devient logoPath : chemin dans le bucket \"media\",\\net non plus une URL externe.\\n============================================================",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "minlength", "maxlength"],
+      "fieldValidateRulesMaxlength": "100",
+      "fieldValidateRulesMinlength": "2"
+    },
+    {
+      "fieldName": "category",
+      "fieldType": "TechnologyCategory",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "BACKEND (Backend),FRONTEND (Frontend),DATABASE (Base de données),DEVOPS (DevOps),OBSERVABILITY (Observabilité),CLOUD (Cloud),AI (Intelligence artificielle),OTHER (Autre)"
+    },
+    {
+      "fieldName": "logoPath",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "websiteUrl",
+      "fieldType": "String",
+      "fieldValidateRules": ["pattern", "maxlength"],
+      "fieldValidateRulesMaxlength": "500",
+      "fieldValidateRulesPattern": "^https:\\/\\/.+"
+    },
+    {
+      "fieldName": "displayOrder",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "active",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Technology",
+  "relationships": [
+    {
+      "otherEntityName": "project",
+      "otherEntityRelationshipName": "technologies",
+      "relationshipName": "projects",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no"
+}

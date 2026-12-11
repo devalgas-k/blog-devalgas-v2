@@ -1,0 +1,58 @@
+{
+  "annotations": {
+    "changelogDate": "20261211071415"
+  },
+  "applications": ["*"],
+  "documentation": "============================================================\\nNEWSLETTER\\nLes tokens sont des UUID. Ils ne sont jamais lisibles par le\\nclient anonyme : confirmation et désinscription passent par\\nles fonctions confirm_newsletter() et unsubscribe_newsletter().\\n============================================================",
+  "fields": [
+    {
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "pattern", "maxlength"],
+      "fieldValidateRulesMaxlength": "254",
+      "fieldValidateRulesPattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    },
+    {
+      "fieldName": "consent",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "consentAt",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "NewsletterStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PENDING (En attente de confirmation),CONFIRMED (Abonné),UNSUBSCRIBED (Désabonné)"
+    },
+    {
+      "fieldName": "confirmationToken",
+      "fieldType": "UUID",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "unsubscribeToken",
+      "fieldType": "UUID",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "createdAt",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "confirmedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "unsubscribedAt",
+      "fieldType": "Instant"
+    }
+  ],
+  "name": "NewsletterSubscription",
+  "relationships": [],
+  "searchEngine": "no"
+}

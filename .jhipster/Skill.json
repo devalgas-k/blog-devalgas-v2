@@ -1,0 +1,49 @@
+{
+  "annotations": {
+    "changelogDate": "20261211071406"
+  },
+  "applications": ["*"],
+  "documentation": "============================================================\\nPORTFOLIO - SKILLS\\n============================================================",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "minlength", "maxlength"],
+      "fieldValidateRulesMaxlength": "100",
+      "fieldValidateRulesMinlength": "2"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "category",
+      "fieldType": "SkillCategory",
+      "fieldTypeDocumentation": "============================================================\\nENUMERATIONS\\nValeurs stockées en snake_case minuscule côté base\\n(ex. ContactSubject.SITE_VITRINE → 'site_vitrine').\\nLes libellés n'utilisent pas d'apostrophe droite ('), qui casse\\nla génération TypeScript. Utiliser ’ (U+2019) si nécessaire.\\n============================================================",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "BACKEND (Backend),FRONTEND (Frontend),DATABASE (Base de données),DEVOPS (DevOps),OBSERVABILITY (Observabilité)"
+    },
+    {
+      "fieldName": "icon",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "displayOrder",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "active",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Skill",
+  "relationships": [],
+  "searchEngine": "no"
+}

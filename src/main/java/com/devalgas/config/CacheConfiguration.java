@@ -44,6 +44,21 @@ public class CacheConfiguration {
             createCache(cm, com.devalgas.domain.User.class.getName());
             createCache(cm, com.devalgas.domain.Authority.class.getName());
             createCache(cm, com.devalgas.domain.User.class.getName() + ".authorities");
+            createCache(cm, com.devalgas.domain.Skill.class.getName());
+            createCache(cm, com.devalgas.domain.Technology.class.getName());
+            createCache(cm, com.devalgas.domain.Technology.class.getName() + ".projectses");
+            createCache(cm, com.devalgas.domain.Expertise.class.getName());
+            createCache(cm, com.devalgas.domain.ServiceOffering.class.getName());
+            createCache(cm, com.devalgas.domain.Project.class.getName());
+            createCache(cm, com.devalgas.domain.Project.class.getName() + ".technologieses");
+            createCache(cm, com.devalgas.domain.Category.class.getName());
+            createCache(cm, com.devalgas.domain.Tag.class.getName());
+            createCache(cm, com.devalgas.domain.Tag.class.getName() + ".articleses");
+            createCache(cm, com.devalgas.domain.Article.class.getName());
+            createCache(cm, com.devalgas.domain.Article.class.getName() + ".tagses");
+            createCache(cm, com.devalgas.domain.ContactMessage.class.getName());
+            createCache(cm, com.devalgas.domain.NewsletterSubscription.class.getName());
+            createCache(cm, com.devalgas.domain.CookieConsent.class.getName());
             // jhipster-needle-ehcache-add-entry
         };
     }

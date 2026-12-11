@@ -1,0 +1,38 @@
+{
+  "blogDevalgasApp": {
+    "article": {
+      "home": {
+        "title": "Articles",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Article",
+        "createOrEditLabel": "Créer ou éditer un Article",
+        "notFound": "Aucun Article trouvé"
+      },
+      "created": "Un nouveau Article a été créé avec l'identifiant { param }",
+      "updated": "Le Article avec l'identifiant { param } a été mis à jour",
+      "deleted": "Le Article avec l'identifiant { param } a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Article { id } ?"
+      },
+      "detail": {
+        "title": "Article"
+      },
+      "id": "ID",
+      "title": "Title",
+      "slug": "Slug",
+      "excerpt": "Excerpt",
+      "contentMd": "Content Md",
+      "contentHtml": "Content Html",
+      "renderVersion": "Render Version",
+      "coverPath": "Cover Path",
+      "status": "Status",
+      "publishedAt": "Published At",
+      "updatedAt": "Updated At",
+      "readingTime": "Reading Time",
+      "seoTitle": "Seo Title",
+      "seoDescription": "Seo Description",
+      "category": "Category",
+      "tags": "Tags"
+    }
+  }
+}

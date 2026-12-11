@@ -1,0 +1,307 @@
+/**
+ * ============================================================
+ * DEVALGAS - MODÈLE DE DOMAINE (JDL)
+ * Architecture : Vue.js → Supabase (PostgreSQL, Auth, RLS, Storage)
+ *
+ * Ce fichier documente le modèle métier et ses contraintes.
+ * Il ne génère aucun code : pas de backend Spring, donc pas d'options
+ * dto / service / paginate / filter.
+ * La source de vérité d'exécution est la migration SQL
+ * (supabase/migrations), qui porte aussi les index, la RLS,
+ * les fonctions et le bucket de stockage.
+ * ============================================================
+ */
+
+/**
+ * ============================================================
+ * ENUMERATIONS
+ * Valeurs stockées en snake_case minuscule côté base
+ * (ex. ContactSubject.SITE_VITRINE → 'site_vitrine').
+ * Les libellés n'utilisent pas d'apostrophe droite ('), qui casse
+ * la génération TypeScript. Utiliser ’ (U+2019) si nécessaire.
+ * ============================================================
+ */
+
+enum SkillCategory {
+  BACKEND ("Backend"),
+  FRONTEND ("Frontend"),
+  DATABASE ("Base de données"),
+  DEVOPS ("DevOps"),
+  OBSERVABILITY ("Observabilité")
+}
+
+enum TechnologyCategory {
+  BACKEND ("Backend"),
+  FRONTEND ("Frontend"),
+  DATABASE ("Base de données"),
+  DEVOPS ("DevOps"),
+  OBSERVABILITY ("Observabilité"),
+  CLOUD ("Cloud"),
+  AI ("Intelligence artificielle"),
+  OTHER ("Autre")
+}
+
+enum ServiceType {
+  REGIE ("Mission en régie"),
+  FORFAIT ("Prestation au forfait")
+}
+
+enum ProjectStatus {
+  IN_PROGRESS ("En cours"),
+  COMPLETED ("Terminé"),
+  ARCHIVED ("Archivé")
+}
+
+enum ArticleStatus {
+  DRAFT ("Brouillon"),
+  PUBLISHED ("Publié"),
+  ARCHIVED ("Archivé")
+}
+
+enum ContactMessageStatus {
+  NEW ("Nouveau"),
+  READ ("Lu"),
+  REPLIED ("Répondu"),
+  ARCHIVED ("Archivé")
+}
+
+enum ContactSubject {
+  REGIE ("Mission en régie"),
+  SITE_VITRINE ("Création de site vitrine"),
+  APPLICATION_WEB ("Développement d’application web"),
+  CONSEIL_TECHNIQUE ("Conseil technique"),
+  CV ("Demande de CV"),
+  SERVICE ("Demande de renseignements sur les services"),
+  AUTRE ("Autre demande")
+}
+
+enum NewsletterStatus {
+  PENDING ("En attente de confirmation"),
+  CONFIRMED ("Abonné"),
+  UNSUBSCRIBED ("Désabonné")
+}
+
+enum CookieConsentAction {
+  ACCEPT_ALL ("Tout accepter"),
+  REJECT_OPTIONAL ("Tout refuser"),
+  CUSTOMIZE ("Personnaliser"),
+  WITHDRAW ("Retirer mon consentement")
+}
+
+/**
+ * ============================================================
+ * PORTFOLIO - SKILLS
+ * ============================================================
+ */
+
+entity Skill {
+  name String required unique minlength(2) maxlength(100)
+  description String maxlength(500)
+  category SkillCategory required
+  icon String maxlength(100)
+  displayOrder Integer min(0)
+  active Boolean required
+}
+
+/**
+ * ============================================================
+ * PORTFOLIO - TECHNOLOGIES
+ * logoUrl devient logoPath : chemin dans le bucket "media",
+ * et non plus une URL externe.
+ * ============================================================
+ */
+
+entity Technology {
+  name String required unique minlength(2) maxlength(100)
+  category TechnologyCategory required
+  logoPath String maxlength(500)
+  websiteUrl String pattern(/^https:\/\/.+/) maxlength(500)
+  displayOrder Integer min(0)
+  active Boolean required
+}
+
+/**
+ * ============================================================
+ * PORTFOLIO - EXPERTISE
+ * ============================================================
+ */
+
+entity Expertise {
+  title String required maxlength(150)
+  slug String required unique pattern(/^[a-z0-9]+(-[a-z0-9]+)*$/) maxlength(180)
+  description TextBlob required
+  icon String maxlength(100)
+  displayOrder Integer min(0)
+  active Boolean required
+}
+
+/**
+ * ============================================================
+ * PORTFOLIO - SERVICES
+ * ============================================================
+ */
+
+entity ServiceOffering {
+  title String required maxlength(150)
+  slug String required unique pattern(/^[a-z0-9]+(-[a-z0-9]+)*$/) maxlength(180)
+  type ServiceType required
+  description TextBlob required
+  priceFrom BigDecimal min(0)
+  currency String pattern(/^[A-Z]{3}$/)
+  priceLabel String maxlength(150)
+  displayOrder Integer min(0)
+  active Boolean required
+}
+
+/**
+ * ============================================================
+ * PORTFOLIO - PROJECTS
+ * context / solution / results fusionnés en contentMd :
+ * sections en titres H2. contentHtml est le rendu assaini.
+ * ============================================================
+ */
+
+entity Project {
+  title String required maxlength(180)
+  slug String required unique pattern(/^[a-z0-9]+(-[a-z0-9]+)*$/) maxlength(200)
+  summary String required maxlength(500)
+  contentMd TextBlob
+  contentHtml TextBlob
+  coverPath String maxlength(500)
+  demoUrl String pattern(/^https:\/\/.+/) maxlength(500)
+  sourceCodeUrl String pattern(/^https:\/\/.+/) maxlength(500)
+  status ProjectStatus required
+  featured Boolean required
+  startDate LocalDate
+  endDate LocalDate
+  displayOrder Integer min(0)
+}
+
+/**
+ * ============================================================
+ * BLOG - CATEGORIES
+ * ============================================================
+ */
+
+entity Category {
+  name String required unique maxlength(100)
+  slug String required unique pattern(/^[a-z0-9]+(-[a-z0-9]+)*$/) maxlength(120)
+  description String maxlength(500)
+}
+
+/**
+ * ============================================================
+ * BLOG - TAGS
+ * ============================================================
+ */
+
+entity Tag {
+  name String required unique maxlength(80)
+  slug String required unique pattern(/^[a-z0-9]+(-[a-z0-9]+)*$/) maxlength(100)
+}
+
+/**
+ * ============================================================
+ * BLOG - ARTICLES
+ * content → contentMd (source éditée) + contentHtml (rendu public).
+ * renderVersion : version du moteur Markdown ayant produit contentHtml.
+ * Un article dont renderVersion est inférieur à la version courante
+ * doit être recalculé.
+ * ============================================================
+ */
+
+entity Article {
+  title String required maxlength(200)
+  slug String required unique pattern(/^[a-z0-9]+(-[a-z0-9]+)*$/) maxlength(220)
+  excerpt String required maxlength(500)
+  contentMd TextBlob required
+  contentHtml TextBlob required
+  renderVersion Integer required min(1)
+  coverPath String maxlength(500)
+  status ArticleStatus required
+  publishedAt Instant
+  updatedAt Instant required
+  readingTime Integer min(1)
+  seoTitle String maxlength(200)
+  seoDescription String maxlength(300)
+}
+
+/**
+ * ============================================================
+ * CONTACT
+ * ============================================================
+ */
+
+entity ContactMessage {
+  name String required maxlength(150)
+  email String required pattern(/^[^@\s]+@[^@\s]+\.[^@\s]+$/) maxlength(254)
+  subject ContactSubject required
+  message TextBlob required
+  status ContactMessageStatus required
+  createdAt Instant required
+}
+
+/**
+ * ============================================================
+ * NEWSLETTER
+ * Les tokens sont des UUID. Ils ne sont jamais lisibles par le
+ * client anonyme : confirmation et désinscription passent par
+ * les fonctions confirm_newsletter() et unsubscribe_newsletter().
+ * ============================================================
+ */
+
+entity NewsletterSubscription {
+  email String required unique pattern(/^[^@\s]+@[^@\s]+\.[^@\s]+$/) maxlength(254)
+  consent Boolean required
+  consentAt Instant required
+  status NewsletterStatus required
+  confirmationToken UUID required unique
+  unsubscribeToken UUID required unique
+  createdAt Instant required
+  confirmedAt Instant
+  unsubscribedAt Instant
+}
+
+/**
+ * ============================================================
+ * COOKIE CONSENT
+ * Insertion seule : chaque action crée une ligne (historique de
+ * preuve de consentement). Plus de contrainte unique sur visitorKey.
+ * ============================================================
+ */
+
+entity CookieConsent {
+  visitorKey String required maxlength(128)
+  policyVersion String required maxlength(30)
+  analytics Boolean required
+  action CookieConsentAction required
+  consentAt Instant required
+  withdrawnAt Instant
+}
+
+/**
+ * ============================================================
+ * RELATIONSHIPS
+ * ============================================================
+ */
+
+/**
+ * Table de jointure project_technologies.
+ */
+relationship ManyToMany {
+  Project{technologies(name)} to Technology{projects}
+}
+
+/**
+ * Colonne category_id NOT NULL dans articles.
+ */
+relationship ManyToOne {
+  Article{category(name) required} to Category
+}
+
+/**
+ * Table de jointure article_tags.
+ */
+relationship ManyToMany {
+  Article{tags(name)} to Tag{articles}
+}

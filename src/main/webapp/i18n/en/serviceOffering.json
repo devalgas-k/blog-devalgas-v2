@@ -1,0 +1,32 @@
+{
+  "blogDevalgasApp": {
+    "serviceOffering": {
+      "home": {
+        "title": "Service Offerings",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Service Offering",
+        "createOrEditLabel": "Create or edit a Service Offering",
+        "notFound": "No Service Offerings found"
+      },
+      "created": "A new Service Offering is created with identifier { param }",
+      "updated": "A Service Offering is updated with identifier { param }",
+      "deleted": "A Service Offering is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Service Offering { id }?"
+      },
+      "detail": {
+        "title": "Service Offering"
+      },
+      "id": "ID",
+      "title": "Title",
+      "slug": "Slug",
+      "type": "Type",
+      "description": "Description",
+      "priceFrom": "Price From",
+      "currency": "Currency",
+      "priceLabel": "Price Label",
+      "displayOrder": "Display Order",
+      "active": "Active"
+    }
+  }
+}

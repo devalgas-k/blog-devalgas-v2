@@ -1,0 +1,12 @@
+{
+  "blogDevalgasApp": {
+    "SkillCategory": {
+      "null": "",
+      "BACKEND": "Backend",
+      "FRONTEND": "Frontend",
+      "DATABASE": "Base de données",
+      "DEVOPS": "DevOps",
+      "OBSERVABILITY": "Observabilité"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity NewsletterSubscription.
+    -->
+    <changeSet id="20261211071415-1" author="jhipster">
+        <createTable tableName="newsletter_subscription" remarks="============================================================\nNEWSLETTER\nLes tokens sont des UUID. Ils ne sont jamais lisibles par le\nclient anonyme : confirmation et désinscription passent par\nles fonctions confirm_newsletter() et unsubscribe_newsletter().\n============================================================">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="email" type="varchar(254)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_newsletter_subscription__email" />
+            </column>
+            <column name="consent" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="consent_at" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="status" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="confirmation_token" type="${uuidType}">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_newsletter_subscription__confirmation_token" />
+            </column>
+            <column name="unsubscribe_token" type="${uuidType}">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_newsletter_subscription__unsubscribe_token" />
+            </column>
+            <column name="created_at" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="confirmed_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="unsubscribed_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="newsletter_subscription" columnName="consent_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="newsletter_subscription" columnName="created_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="newsletter_subscription" columnName="confirmed_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="newsletter_subscription" columnName="unsubscribed_at" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20261211071415-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/newsletter_subscription.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="newsletter_subscription"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="email" type="string"/>
+            <column name="consent" type="boolean"/>
+            <column name="consent_at" type="date"/>
+            <column name="status" type="string"/>
+            <column name="confirmation_token" type="${uuidType}"/>
+            <column name="unsubscribe_token" type="${uuidType}"/>
+            <column name="created_at" type="date"/>
+            <column name="confirmed_at" type="date"/>
+            <column name="unsubscribed_at" type="date"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

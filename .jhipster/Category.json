@@ -1,0 +1,31 @@
+{
+  "annotations": {
+    "changelogDate": "20261211071411"
+  },
+  "applications": ["*"],
+  "documentation": "============================================================\\nBLOG - CATEGORIES\\n============================================================",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "slug",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "pattern", "maxlength"],
+      "fieldValidateRulesMaxlength": "120",
+      "fieldValidateRulesPattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    }
+  ],
+  "name": "Category",
+  "relationships": [],
+  "searchEngine": "no"
+}

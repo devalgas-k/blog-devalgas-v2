@@ -1,0 +1,10 @@
+{
+  "blogDevalgasApp": {
+    "ProjectStatus": {
+      "null": "",
+      "IN_PROGRESS": "En cours",
+      "COMPLETED": "Terminé",
+      "ARCHIVED": "Archivé"
+    }
+  }
+}

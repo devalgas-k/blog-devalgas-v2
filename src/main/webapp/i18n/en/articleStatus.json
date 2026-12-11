@@ -1,0 +1,10 @@
+{
+  "blogDevalgasApp": {
+    "ArticleStatus": {
+      "null": "",
+      "DRAFT": "Brouillon",
+      "PUBLISHED": "Publié",
+      "ARCHIVED": "Archivé"
+    }
+  }
+}

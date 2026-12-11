@@ -1,0 +1,78 @@
+import { type Ref, defineComponent, inject, onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+
+import { useAlertService } from '@/shared/alert/alert.service';
+import { type ITechnology } from '@/shared/model/technology.model';
+
+import TechnologyService from './technology.service';
+
+export default defineComponent({
+  name: 'Technology',
+  setup() {
+    const { t: t$ } = useI18n();
+    const technologyService = inject('technologyService', () => new TechnologyService());
+    const alertService = inject('alertService', () => useAlertService(), true);
+
+    const technologies: Ref<ITechnology[]> = ref([]);
+
+    const isFetching = ref(false);
+
+    const clear = () => {};
+
+    const retrieveTechnologys = async () => {
+      isFetching.value = true;
+      try {
+        const res = await technologyService().retrieve();
+        technologies.value = res.data;
+      } catch (err) {
+        alertService.showHttpError(err.response);
+      } finally {
+        isFetching.value = false;
+      }
+    };
+
+    const handleSyncList = () => {
+      retrieveTechnologys();
+    };
+
+    onMounted(async () => {
+      await retrieveTechnologys();
+    });
+
+    const removeId: Ref<number> = ref(null);
+    const removeEntity = ref<any>(null);
+    const prepareRemove = (instance: ITechnology) => {
+      removeId.value = instance.id;
+      removeEntity.value.show();
+    };
+    const closeDialog = () => {
+      removeEntity.value.hide();
+    };
+    const removeTechnology = async () => {
+      try {
+        await technologyService().delete(removeId.value);
+        const message = t$('blogDevalgasApp.technology.deleted', { param: removeId.value }).toString();
+        alertService.showInfo(message, { variant: 'danger' });
+        removeId.value = null;
+        retrieveTechnologys();
+        closeDialog();
+      } catch (error) {
+        alertService.showHttpError(error.response);
+      }
+    };
+
+    return {
+      technologies,
+      handleSyncList,
+      isFetching,
+      retrieveTechnologys,
+      clear,
+      removeId,
+      removeEntity,
+      prepareRemove,
+      closeDialog,
+      removeTechnology,
+      t$,
+    };
+  },
+});

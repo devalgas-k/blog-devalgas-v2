@@ -1,0 +1,47 @@
+{
+  "annotations": {
+    "changelogDate": "20261211071414"
+  },
+  "applications": ["*"],
+  "documentation": "============================================================\\nCONTACT\\n============================================================",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "pattern", "maxlength"],
+      "fieldValidateRulesMaxlength": "254",
+      "fieldValidateRulesPattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    },
+    {
+      "fieldName": "subject",
+      "fieldType": "ContactSubject",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "REGIE (Mission en régie),SITE_VITRINE (Création de site vitrine),APPLICATION_WEB (Développement d’application web),CONSEIL_TECHNIQUE (Conseil technique),CV (Demande de CV),SERVICE (Demande de renseignements sur les services),AUTRE (Autre demande)"
+    },
+    {
+      "fieldName": "message",
+      "fieldType": "TextBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "ContactMessageStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "NEW (Nouveau),READ (Lu),REPLIED (Répondu),ARCHIVED (Archivé)"
+    },
+    {
+      "fieldName": "createdAt",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "ContactMessage",
+  "relationships": [],
+  "searchEngine": "no"
+}

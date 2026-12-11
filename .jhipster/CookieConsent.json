@@ -1,0 +1,44 @@
+{
+  "annotations": {
+    "changelogDate": "20261211071416"
+  },
+  "applications": ["*"],
+  "documentation": "============================================================\\nCOOKIE CONSENT\\nInsertion seule : chaque action crée une ligne (historique de\\npreuve de consentement). Plus de contrainte unique sur visitorKey.\\n============================================================",
+  "fields": [
+    {
+      "fieldName": "visitorKey",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "128"
+    },
+    {
+      "fieldName": "policyVersion",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "30"
+    },
+    {
+      "fieldName": "analytics",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "action",
+      "fieldType": "CookieConsentAction",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACCEPT_ALL (Tout accepter),REJECT_OPTIONAL (Tout refuser),CUSTOMIZE (Personnaliser),WITHDRAW (Retirer mon consentement)"
+    },
+    {
+      "fieldName": "consentAt",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "withdrawnAt",
+      "fieldType": "Instant"
+    }
+  ],
+  "name": "CookieConsent",
+  "relationships": [],
+  "searchEngine": "no"
+}

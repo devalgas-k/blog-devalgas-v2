@@ -1,0 +1,29 @@
+{
+  "blogDevalgasApp": {
+    "cookieConsent": {
+      "home": {
+        "title": "Cookie Consents",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Cookie Consent",
+        "createOrEditLabel": "Create or edit a Cookie Consent",
+        "notFound": "No Cookie Consents found"
+      },
+      "created": "A new Cookie Consent is created with identifier { param }",
+      "updated": "A Cookie Consent is updated with identifier { param }",
+      "deleted": "A Cookie Consent is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Cookie Consent { id }?"
+      },
+      "detail": {
+        "title": "Cookie Consent"
+      },
+      "id": "ID",
+      "visitorKey": "Visitor Key",
+      "policyVersion": "Policy Version",
+      "analytics": "Analytics",
+      "action": "Action",
+      "consentAt": "Consent At",
+      "withdrawnAt": "Withdrawn At"
+    }
+  }
+}

@@ -6,7 +6,18 @@
       "jhipster-needle-menu-add-element": "JHipster will add additional menu entries here (do not translate!)",
       "entities": {
         "main": "Entities",
-        "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
+        "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)",
+        "skill": "Skill",
+        "technology": "Technology",
+        "expertise": "Expertise",
+        "serviceOffering": "Service Offering",
+        "project": "Project",
+        "category": "Category",
+        "tag": "Tag",
+        "article": "Article",
+        "contactMessage": "Contact Message",
+        "newsletterSubscription": "Newsletter Subscription",
+        "cookieConsent": "Cookie Consent"
       },
       "account": {
         "main": "Account",

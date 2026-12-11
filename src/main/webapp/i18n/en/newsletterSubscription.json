@@ -1,0 +1,32 @@
+{
+  "blogDevalgasApp": {
+    "newsletterSubscription": {
+      "home": {
+        "title": "Newsletter Subscriptions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Newsletter Subscription",
+        "createOrEditLabel": "Create or edit a Newsletter Subscription",
+        "notFound": "No Newsletter Subscriptions found"
+      },
+      "created": "A new Newsletter Subscription is created with identifier { param }",
+      "updated": "A Newsletter Subscription is updated with identifier { param }",
+      "deleted": "A Newsletter Subscription is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Newsletter Subscription { id }?"
+      },
+      "detail": {
+        "title": "Newsletter Subscription"
+      },
+      "id": "ID",
+      "email": "Email",
+      "consent": "Consent",
+      "consentAt": "Consent At",
+      "status": "Status",
+      "confirmationToken": "Confirmation Token",
+      "unsubscribeToken": "Unsubscribe Token",
+      "createdAt": "Created At",
+      "confirmedAt": "Confirmed At",
+      "unsubscribedAt": "Unsubscribed At"
+    }
+  }
+}

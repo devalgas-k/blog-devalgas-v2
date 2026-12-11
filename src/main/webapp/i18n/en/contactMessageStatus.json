@@ -1,0 +1,11 @@
+{
+  "blogDevalgasApp": {
+    "ContactMessageStatus": {
+      "null": "",
+      "NEW": "Nouveau",
+      "READ": "Lu",
+      "REPLIED": "Répondu",
+      "ARCHIVED": "Archivé"
+    }
+  }
+}

@@ -151,3 +151,9 @@ Desktop.ini
 ######################
 coverage/
 .nyc_output/
+/.junie/
+/.claude/
+/.agents/
+
+# Graphify
+graphify-out/
